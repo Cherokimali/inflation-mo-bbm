@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>Inflation mo BBM ang bigat sa Bulsa</title>
+<meta name="description" content="Kaya mo bang iligtas ang ₱500 ni Aling Baby? Saluhin ang paninda, asinan ang halimaw ng presyo, at talunin ang tatlong boss! Libre, sa browser lang.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherokimali.github.io/inflation-mo-bbm/">
+<meta property="og:title" content="Inflation mo BBM ang bigat sa Bulsa">
+<meta property="og:description" content="Kaya mo bang iligtas ang ₱500 ni Aling Baby? Saluhin ang paninda, asinan ang halimaw ng presyo, at talunin ang tatlong boss! Libre, sa browser lang.">
+<meta property="og:image" content="https://cherokimali.github.io/inflation-mo-bbm/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik+Wet+Paint&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--tarp:#120709;--deep:#2b0b11;--red:#d5203a;--card:#120a0c;--ink:#f3e6e2;--paper:#2b0b11;--wet:"Rubik Wet Paint","Jersey 10",Nunito,sans-serif;--px:"Jersey 10",Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:#fff;font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2{font-family:var(--wet);font-weight:400}b.n,button{font-family:var(--px);font-weight:400}
+button{font-size:23px;min-height:44px;border:0;border-radius:0;padding:8px 18px;cursor:pointer;background:#c0152e;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:6px 18px;padding:8px 16px;background:var(--tarp);border-bottom:4px solid #8e1024;flex-wrap:wrap}
+header h1{text-wrap:balance;color:#ff4058;font-size:21px;line-height:1.05;margin:0;flex:1 1 170px}
+header dl{display:flex;gap:16px;margin:0}
+header dt{font-size:13px;line-height:1.2}
+header dd{margin:0;font:400 27px/1 var(--px);white-space:nowrap}
+header .b{display:flex;gap:6px}
+@media(max-width:600px){header h1{flex:1 1 120px;font-size:17px}header .b{order:1}header dl{order:2;flex:1 0 100%;justify-content:space-between}}
+header button{font-size:20px;padding:6px 12px;background:var(--deep)}
+main{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+</style>
+<header>
+  <h1>Inflation mo BBM ang bigat sa Bulsa</h1>
+  <dl>
+    <div><dt>Puhunan</dt><dd id="cash">₱500</dd></div>
+    <div><dt>Suki</dt><dd id="suki">4/5</dd></div>
+    <div><dt>Asin</dt><dd id="salt">3</dd></div>
+    <div><dt>Taon</dt><dd id="year">1/3</dd></div>
+  </dl>
+  <div class="b"><button id="pause">Hinto</button><button id="snd" aria-pressed="true">May tunog</button></div>
+</header>
+<main>
+<canvas id="c" role="img" aria-label="Palengke sa gabi. Sinasalo ng tindera ang paninda at binabato ng asin ang mga halimaw ng presyo."></canvas>
+<style>
+#ov{position:absolute;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:rgba(8,2,4,.66)}
+#ov[hidden]{display:none}
+.sign{background:var(--card);color:var(--ink);width:min(560px,100%);padding:22px 24px;border:4px solid #c0152e;box-shadow:0 0 0 4px #000,0 0 60px rgba(213,32,58,.45);position:relative}
+.sign h2{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 10px;color:#ff4058;text-wrap:balance}
+.sign p{margin:0 0 12px}
+.sign ul{margin:0 0 14px;padding-left:20px}
+.sign a{color:#ff8a98}
+.sign small{font-size:13px;display:block;margin-top:12px}
+.opts{display:grid;gap:8px}
+.sign h3{font:400 25px/1.1 var(--px);margin:14px 0 6px;color:#ffe14a}
+.sign ul{margin:0 0 12px;padding-left:20px}.sign li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips b{font:400 21px/1 var(--px);padding:7px 10px;background:#3a1a20;color:#fff}.chips .up{background:#1f7a3a}.chips .dn{background:#c0152e}
+.aral{background:#ffe14a;color:#1c0a0d;padding:12px 14px}
+.st{font-style:normal;color:#ffe14a;letter-spacing:2px}.st u{text-decoration:none;color:#5c2a33}
+.bs{font-size:44px;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:8px}.sign button.alt{background:#3a1119;color:#f3e6e2;box-shadow:inset 0 0 0 2px #7d1424}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.lv button{display:grid;gap:3px;align-content:start;justify-items:center;padding:12px 8px}
+.lv b{font-weight:400;font-size:27px;line-height:1}.lv span{font:600 14px/1.25 Nunito,sans-serif}.lv .st{font-size:20px;line-height:1.1}
+.lv button:disabled{background:#241318;color:#a98a8f;box-shadow:none;cursor:default}
+@media(max-width:480px){.lv{grid-template-columns:minmax(0,1fr)}.lv button{grid-template-columns:1fr auto;justify-items:start;text-align:left;padding:9px 14px}.lv .st{grid-row:1;grid-column:2}.lv span{grid-column:1/-1}}
+.opts button{background:var(--paper);color:var(--ink);text-align:left;font-size:25px;line-height:1.1;padding:10px 14px}
+.opts button span{display:block;color:#e6cfca;font:600 15px/1.35 Nunito,sans-serif}
+.opts button{border-left:0;box-shadow:inset 0 0 0 2px #7d1424}.opts button:hover{background:#5a1220}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.big div{background:var(--paper);padding:10px 14px;font-size:15px;line-height:1.3}
+.big b.n{display:block;font-size:44px;line-height:1.1}
+</style>
+<style>
+.land{text-align:center;padding:34px 20px 22px}
+.land::before{content:"";position:absolute;left:-4px;right:-4px;top:0;height:46px;background:#c0152e;clip-path:polygon(0 0,100% 0,100% 74%,98% 80%,96% 30%,91% 22%,88% 55%,86% 20%,76% 14%,73% 40%,70% 14%,44% 12%,41% 34%,38% 12%,24% 16%,21% 64%,18% 18%,12% 24%,9% 98%,6% 30%,3% 36%,1% 60%,0 60%)}
+.land h2{font-size:clamp(30px,8.2vw,50px);line-height:1.05;margin:6px 0 8px;text-shadow:0 4px 0 #5c0a18}
+.land .by{font:400 clamp(22px,5.6vw,27px)/1.1 var(--px);margin:0 0 12px}
+.land .ser{background:#d5203a;color:#120709;font:400 clamp(31px,8.6vw,46px)/1 var(--px);padding:12px 10px;margin:0 -24px 18px;transform:rotate(-1.5deg);text-wrap:balance;clip-path:polygon(0 6%,14% 0,31% 5%,52% 0,71% 6%,88% 0,100% 5%,99% 48%,100% 94%,83% 100%,64% 95%,43% 100%,22% 94%,9% 100%,0 95%,1% 50%)}
+.land .how{display:grid;gap:4px;font:400 clamp(22px,5.8vw,27px)/1.15 var(--px);margin:0 0 16px}
+.lv button:not(:disabled){box-shadow:0 5px 0 #5c0a18}#vib{font-size:19px}
+.lv button:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #5c0a18}
+@media(max-width:600px){.land .ser{margin-inline:-20px}}
+</style>
+<div id="ov"><div class="sign land" id="sign">
+  <h2>Inflation mo BBM ang bigat sa Bulsa</h2>
+  <p class="by">RetroGames Powered by PRD Series of</p>
+  <p class="ser">SALAMAT HANGGANG 2028 NALANG KAYO!</p>
+  <p class="how"><span>Galaw: arrow keys o daliri. Asin: Space o tap.</span><span>Saluhin ang paninda. Labanan ang halimaw ng presyo!</span></p>
+  <div id="lvs"></div>
+  <button id="vib" class="alt" aria-pressed="true">Vibration: bukas</button>
+  <small>Totoo ang porsiyento ng mga halimaw: <a href="https://psa.gov.ph/price-indices/cpi-ir">PSA</a>, Nobyembre 2026. Imbento lang ang presyo sa tindahan.</small>
+</div></div>
+</main>
+
+<script>
+/* ===== RULES: no drawing, no browser calls. This is the part to port to Blood. ===== */
+const RULES=(()=>{
+  const RATE=.074, YEARS=3, SECS=22, H=640, RENT=60, MIN=100;
+  const GOODS=[ // made-up stall prices, year 1 pesos
+    {k:'kamatis',sell:25,cost:15},{k:'mangga',sell:40,cost:27},{k:'bangus',sell:70,cost:53},{k:'bigas',sell:50,cost:40},
+    {k:'sibuyas',sell:45,cost:31},{k:'repolyo',sell:35,cost:23},{k:'mansanas',sell:30,cost:19},{k:'sardinas',sell:28,cost:18},{k:'mantika',sell:80,cost:63}];
+  const TAGS=[ // PSA, November 2026, year on year
+    {t:'Bigas',p:19.8},{t:'Mais',p:17.2},{t:'Transportasyon',p:16.1},{t:'Bahay, kuryente',p:10},{t:'Prutas',p:9.9},
+    {t:'Mantika',p:5.9},{t:'Gulay',p:3.9},{t:'Isda',p:3},{t:'Karne',p:-1.8}];
+  /* fx: cost/price/rate multiply; cash, suki, salt, shield add; debt is paid at year end; guard removes a monster.
+     v: 2 good move, 1 has a trade-off, 0 avoid. risk: chance p that its own fx and text happen instead. */
+  const LEVELS=[
+   {name:'Talipapa',sub:'Tingi-tingi sa kanto',goods:[0,1,2,3],event:'sweldo',boss:['HARI NG','TAAS-PRESYO'],hp:5,star:1000,
+    steps:[
+     {h:'Saan ka kukuha ng paninda?',q:'May ₱500 kang puhunan. Bawat pisong matipid sa pagbili ay pisong kita.',o:[
+      {b:'Magtanong sa tatlong supplier',s:'Matagal, pero makukumpara mo ang presyo.',v:2,fx:{cost:.93,salt:-1},t:'Nakahanap ka ng mas mura. Napagod ka lang sa kakalakad.',a:'Magkumpara bago bumili. Libre ang magtanong, mahal ang magmadali.'},
+      {b:'Bumili agad sa unang nakita',s:'Mabilis at walang abala.',v:1,fx:{},t:'Nakapagbukas ka agad, pero hindi mo alam kung may mas mura sa kabila.',a:'May presyo ang pagmamadali. Hindi mo lang ito nakikita sa resibo.'},
+      {b:'Umutang sa 5-6',s:'Dagdag ₱200 ngayon. Babayaran mo ng ₱240.',v:0,fx:{cash:200,debt:240,rate:.92},t:'Dumami ang paninda mo. Dumami rin ang bibisita sa iyo tuwing singilan.',a:'Sa 5-6, umutang ka ng 5, magbabayad ka ng 6. Tubo iyan na 20%, mas mabigat pa sa 7.4% na inflation.'}]},
+     {h:'Tumaas ang gastos. Ang presyo mo?',q:'7.4% ang inflation noong Nobyembre 2026. Kung hindi gagalaw ang presyo mo, ang kita mo ang liliit.',o:[
+      {b:'Magtaas ng 8% at sabihin kung bakit',s:'Mas malaki ang kita. May isang suki na aalis.',v:2,fx:{price:1.08,suki:-1},t:'Naglagay ka ng paskil: "Pasensya na, pati kami nagmahalan." May umalis, marami ang nakaintindi.',a:'Isunod ang presyo sa tunay na gastos. Mas madaling patawarin ang tapat na taas-presyo.'},
+      {b:'Huwag magtaas',s:'Babalik ang isang suki. Sasaluhin mo ang gastos.',v:1,fx:{suki:1},t:'Masaya ang suki. Ang pitaka mo, nagtatampo.',a:'Puwede ang tiis-presyo sa maikling panahon. Kapag matagal, sarili mo ang nalulugi.'},
+      {b:'Liitan ang tingi nang palihim',s:'Bababa ng 8% ang gastos. 50% na tsansang mahuli.',v:0,fx:{cost:.92},t:'Walang nakahalata. Sa ngayon.',risk:{p:.5,fx:{cost:.92,suki:-3},t:'Nahuli ka! May dalang sariling timbangan ang suki.'},a:'Shrinkflation ang tawag diyan: parehong presyo, mas kaunting laman. Bilang mamimili, tingnan ang presyo kada kilo.'}]},
+     {h:'Ang mahal ng bigas!',q:'Mas mahal ang bigas ng 19.8% kumpara noong nakaraang taon. Ang gulay, 3.9% lang. Ang karne, bumaba pa ng 1.8%.',o:[
+      {b:'Damihan ang gulay at prutas',s:'Babawasan ang bigas. Mawawala ang halimaw na Bigas.',v:2,fx:{goods:[0,0,1,2],guard:0},t:'Lumipat ang suki sa mas murang ulam. Nakahinga ang puhunan mo.',a:'Hindi pare-pareho ang taas ng presyo. Lumipat sa mas murang kapalit kung puwede.'},
+      {b:'Ituloy lang ang dati',s:'Walang magbabago, pati ang halimaw.',v:1,fx:{},t:'Sanay ka na rito. Sanay na rin sa iyo ang halimaw na Bigas.',a:'Ang hindi pagpili ay pagpili rin. Bantayan kung alin ang pinakamabilis magmahal.'},
+      {b:'Mag-panic buying ng bigas',s:'Magbabayad ka ng ₱130 ngayon para sa maraming stock.',v:0,fx:{cash:-130,cost:.96},t:'Puno ang bodega, ubos ang pera. Pati daga, nag-text ng salamat.',a:'Kapag sabay-sabay nag-panic buying, lalong nagkukulang at nagmamahal ang bilihin.'}]}]},
+   {name:'Bagsakan',sub:'Pakyawan mula sa probinsiya',goods:[3,0,4,5],event:'bagyo',boss:['DON','KARTEL'],hp:6,star:850,
+    steps:[
+     {h:'Kanino ka aangkat?',q:'Sa pakyawan, bawat kamay na dinaraanan ng paninda ay may patong.',o:[
+      {b:'Direkta sa kooperatiba ng magsasaka',s:'Bababa ng 9% ang gastos. Medyo mabagal ang dating.',v:2,fx:{cost:.91,rate:1.08},t:'Mas mura para sa iyo, mas malaki ang kita ng magsasaka. Ang nalungkot lang, ang tagapatong.',a:'Kapag mas kaunti ang dinaraanan, mas kaunti ang patong. Bumili nang mas malapit sa pinagmulan.'},
+      {b:'Sa dati mong ahente',s:'Sigurado ang dating. Dati rin ang presyo.',v:1,fx:{},t:'Dumating sa oras ang paninda, kasama ang patong niya.',a:'May halaga ang siguradong supplier. Alamin mo lang kung magkano ang ibinabayad mo para rito.'},
+      {b:'Sa pinakamura, walang resibo',s:'Bababa ng 14% ang gastos. 60% na tsansang bulok.',v:0,fx:{cost:.86},t:'Nakalusot! Huwag mo nang ulitin.',risk:{p:.6,fx:{cash:-160},t:'Bulok ang kalahati ng sako. Hindi na makontak ang nagbenta. ₱160 ang nawala.'},a:'Kapag sobrang mura at walang resibo, wala ka ring habol.'}]},
+     {h:'Bumaha ng kamatis!',q:'Anihan ngayon, kaya bagsak-presyo ang kamatis. Pero ilang araw lang, malalamog na iyan.',o:[
+      {b:'Gawing sarsa ang sobra',s:'Gagastos ng ₱60. Tataas ng 9% ang halaga ng benta.',v:2,fx:{cash:-60,price:1.09},t:'Ang lamog na kamatis, naging masarap na sarsa. Ang basura mo dati, may tatak na ngayon.',a:'Magdagdag ng halaga. Ang naprosesong paninda ay mas matagal masira at mas mahal maibenta.'},
+      {b:'Bumili ng sapat lang',s:'Walang sobra, walang sayang.',v:2,fx:{cost:.97},t:'Naubos ang paninda bago nalamog. Tahimik na panalo.',a:'Tatlong tanong bago mamakyaw: kailangan ba, mauubos ba, at saan itatago?'},
+      {b:'Pakyawin lahat, ang mura e!',s:'Bababa ng 6% ang gastos. 60% na tsansang mabulok.',v:0,fx:{cost:.94},t:'Suwerte, naubos lahat. Pero suwerte iyon, hindi diskarte.',risk:{p:.6,fx:{cash:-150},t:'Nabulok ang kalahati. Amoy sarsa ang bodega, pero walang sarsa. ₱150 ang nasayang.'},a:'Hindi tipid ang mura kung itatapon din. Ang nabulok na paninda ay perang itinapon.'}]},
+     {h:'Mahal ang biyahe!',q:'16.1% ang itinaas ng gastos sa transportasyon. Kasama iyan sa presyo ng halos lahat ng dumarating sa palengke.',o:[
+      {b:'Makihati sa iisang trak',s:'Bababa ng 6% ang gastos. Mawawala ang halimaw na Transportasyon.',v:2,fx:{cost:.94,guard:2},t:'Apat na tindera, isang trak, isang playlist. Hati sa gastos, away sa kanta.',a:'Magsama-sama para hati ang gastos. Gumagana rin ito sa sabay-sabay na pamimili ng magkakapitbahay.'},
+      {b:'Bawasan ang biyahe, punuin ang trak',s:'Bababa ng 4% ang gastos. Mas madalang ang dating.',v:1,fx:{cost:.96,rate:1.08},t:'Hindi na bumibiyahe ang hangin. Puno na lagi ang trak.',a:'Planuhin ang lakad. Ang isang punong biyahe ay mas tipid kaysa sa tatlong kalahati.'},
+      {b:'Ipasa lahat sa suki',s:'Tataas ng 14% ang presyo. Tatlong suki ang aalis.',v:0,fx:{price:1.14,suki:-3},t:'Lumaki ang tubo sa bawat benta. Lumaki rin ang bakanteng pila.',a:'May hangganan ang kayang bayaran ng mamimili. Kapag sobra ang taas, lilipat sila.'}]}]},
+   {name:'Pantalan',sub:'Kalakal mula sa ibang bansa',goods:[3,6,7,8],event:'brownout',boss:['KAPITAN','SMUGGLER'],hp:8,star:850,
+    steps:[
+     {h:'Humina ang piso!',q:'Halimbawa: ang $1 na dating ₱55 ay ₱60 na. Ang kahong $10 ay mula ₱550 naging ₱600, kahit walang nagbago sa laman.',o:[
+      {b:'Haluan ng lokal na paninda',s:'Bababa ng 5% ang gastos. May isang suki na babalik.',v:2,fx:{cost:.95,suki:1},t:'Imported na de-lata, lokal na bigas. Hindi ka na umaasa sa iisang barko.',a:'Huwag umasa sa iisang pinagkukunan. Kapag humina ang piso, nagmamahal ang lahat ng inaangkat.'},
+      {b:'Bawasan muna ang order',s:'Mas kaunting paninda, mas kaunting panganib. May payong ka.',v:1,fx:{rate:1.1,shield:1},t:'Naghintay ka muna. Hindi ka kumita nang malaki, hindi ka rin nasunog.',a:'Kapag magulo ang presyo, puwedeng umatras muna. May halaga ang pag-iingat.'},
+      {b:'Puro imported, sosyal e',s:'Tataas ng 6% ang presyo mo, pero 9% ang gastos.',v:0,fx:{price:1.06,cost:1.09},t:'Ang ganda ng label. Ang pangit ng resibo.',a:'Tingnan ang tubo, hindi lang ang presyo. Kung mas mabilis tumaas ang gastos, talo ka pa rin.'}]},
+     {h:'May kinita ka! Saan ilalagay?',q:'Ang ₱100 na nakatago sa lata, pagkaraan ng isang taon na 7.4% ang inflation, ay parang ₱93 na lang ang mabibili.',o:[
+      {b:'Pondong pang-emergency at paninda',s:'Magtabi ng ₱50. May payong ka at dagdag na asin.',v:2,fx:{cash:-50,shield:1,salt:2,rate:.92},t:'May panangga ka na, may paninda ka pa. Pati si Muning, may ipon.',a:'Unahin ang pondong pang-emergency, para hindi ka mapilitang umutang kapag may aberya.'},
+      {b:'Itago lahat sa lata ng biskwit',s:'Ligtas sa magnanakaw. Hindi sa inflation.',v:1,fx:{},t:'Buo pa ang pera sa lata. Ang mabibili nito, unti-unting lumiliit.',a:'Hindi nababawasan ang bilang ng perang nakatago. Ang nababawasan ay ang mabibili nito.'},
+      {b:'Ibigay sa kaibigang magdodoble raw',s:'"Sigurado ito, boss. Isang buwan lang."',v:0,fx:{pct:-.3},t:'Hindi na siya sumasagot. Naka-block ka na. 30% ng pera mo ang nawala.',a:'Walang siguradong tubo na malaki at mabilis. Kapag pinagmamadali ka, scam iyan. I-check muna sa SEC.'}]},
+     {h:'Alok ng supplier',q:'Inaalok kang ipako ang presyo ng paninda sa loob ng isang taon. May bayad, pero alam mo na ang gastos mo.',o:[
+      {b:'Pumirma ng kontrata',s:'Magbabayad ng ₱40. Hindi tataas ang gastos ngayong taon.',v:2,fx:{cash:-40,cost:1/1.074},t:'Nakatulog ka nang mahimbing. Ang kapitbahay mong tindera, gising pa sa kakakuwenta.',a:'May halaga ang katiyakan. Kapag alam mo ang gastos, mas madaling magplano.'},
+      {b:'Bumili sa presyo ng araw',s:'Puwedeng bumaba, puwedeng tumaas.',v:1,fx:{},t:'Bawat umaga, sorpresa. Hindi laging masaya.',risk:{p:.5,fx:{cost:.96},t:'Bumaba ang presyo ngayong linggo. Nakatsamba ka!'},a:'Mas malaya ka, pero ikaw ang sasalo ng biglang taas.'},
+      {b:'Itago ang paninda, hintaying magmahal',s:'Tataas ng 10% ang presyo. 70% na tsansang ma-raid.',v:0,fx:{price:1.1},t:'Walang dumating na inspektor. Pero ang suki mo, nagugutom.',risk:{p:.7,fx:{cash:-200,suki:-1},t:'Na-raid ang bodega! ₱200 ang multa, at nasa balita ka pa.'},a:'Bawal ang hoarding ng pangunahing bilihin sa ilalim ng Price Act. Lalo rin nitong pinapamahal ang presyo.'}]}]}];
+  const mult=s=>s.streak>=20?1.5:s.streak>=10?1.25:1;
+  const make=(seed,W,lv=0)=>({seed:seed>>>0,W,lv,x:W/2,cash:500,suki:4,year:0,time:0,mode:'choose',items:[],price:1,size:1,rate:1,debt:0,guard:[],goods:LEVELS[lv].goods.slice(),picks:[],
+    shield:0,salt:3,shots:[],kills:0,streak:0,kT:0,top:0,mag:0,slow:0,boss:null,bossRes:'',bossWins:0,cat:0,sT:0,gT:.4,tT:2,pT:7,sold:0,hits:0,ate:0,ev:[]});
+  const rnd=s=>{s.seed=(s.seed+0x6D2B79F5)>>>0;let t=s.seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const index=y=>Math.pow(1+RATE,Math.max(0,y-1));
+  const margin=(s,g)=>Math.round(g.sell*s.price-g.cost*index(s.year)*s.size);
+  const lane=s=>40+rnd(s)*(s.W-80);
+  const event=s=>s.year===2?LEVELS[s.lv].event:s.year===3?'boss':'';
+  const tagIx=(s,n)=>{let i;do i=Math.floor(rnd(s)*n);while(s.guard.includes(i));return i};
+  function step(s,target,dt,fire){
+    s.ev=[]; if(s.mode!=='play')return s;
+    const d=target-s.x,m=640*dt; s.x+=Math.max(-m,Math.min(m,d)); s.x=Math.max(46,Math.min(s.W-46,s.x));
+    const y=s.year,L=LEVELS[s.lv],E=event(s),hard=y+s.lv*.7;
+    if(fire&&s.salt>0){s.salt--;s.shots.push({x:s.x,y:H-190});s.ev.push({e:'throw'})}
+    s.shots=s.shots.filter(b=>{b.y-=560*dt;
+      const m=s.items.find(o=>o.kind==='tag'&&TAGS[o.i].p>0&&Math.abs(o.x-b.x)<72&&Math.abs(o.y-b.y)<42),b0=s.boss;
+      if(!m&&b0&&Math.abs(b0.x-b.x)<100&&Math.abs(b0.y-b.y)<55){b0.hp--;b0.flash=.15;s.ev.push({e:'bosshit',x:b0.x,y:b0.y+40});
+        if(b0.hp<=0){const n=Math.round(80*index(y));s.cash+=n;s.boss=null;s.bossRes='talo';s.bossWins++;s.kills++;s.tT=2;s.ev.push({e:'bosswin',n,x:b0.x,y:b0.y})}return false}
+      if(m){s.items.splice(s.items.indexOf(m),1);s.kills++;s.ev.push({e:'kill',x:m.x,y:m.y});return false}
+      return b.y>-20});
+    if((s.gT-=dt)<=0){s.items.push({kind:'good',i:s.goods[Math.floor(rnd(s)*s.goods.length)],x:lane(s),y:-40,v:172+hard*12+rnd(s)*60});s.gT=.5*s.rate*Math.min(1,900/s.W)/(.1+.2*s.suki)*(E==='sweldo'?.6:1)}
+    if(!s.boss&&(s.tT-=dt)<=0){s.items.push({kind:'tag',i:tagIx(s,TAGS.length),x:Math.max(66,Math.min(s.W-66,lane(s))),y:-40,v:190+hard*24+rnd(s)*50});s.tT=1.55-hard*.17}
+    if((s.pT-=dt)<=0){s.items.push({kind:'pow',i:Math.floor(rnd(s)*3),x:lane(s),y:-40,v:190});s.pT=8}
+    if(s.streak&&(s.kT-=dt)<=0)s.streak=0;s.mag=Math.max(0,s.mag-dt);s.slow=Math.max(0,s.slow-dt);
+    if(E==='boss'&&!s.boss&&!s.bossRes&&s.time<14){s.boss={x:s.W/2,y:-90,hp:L.hp,max:L.hp,t:1.4,a:0,flash:0};s.items=s.items.filter(o=>o.kind!=='tag');s.ev.push({e:'boss'})}
+    if(s.boss){const b=s.boss;b.a+=dt;b.flash=Math.max(0,b.flash-dt);b.y=Math.min(120,b.y+150*dt);b.x=s.W/2+Math.sin(b.a*1.1)*Math.min(230,Math.max(0,s.W/2-105));
+      if((b.t-=dt)<=0){b.t=1.5-s.lv*.15;s.items.push({kind:'tag',i:tagIx(s,6),x:Math.max(66,Math.min(s.W-66,b.x)),y:b.y+60,v:210+hard*16})}
+      if((s.sT+=dt)>1.3){s.sT=0;s.salt=Math.min(5,s.salt+1)}}
+    const wind=E==='bagyo'?Math.sin(s.time*.8)*85:0;
+    for(const o of s.items){if(wind)o.x=Math.max(40,Math.min(s.W-40,o.x+wind*dt));
+      if(s.mag&&o.kind==='good'&&o.y>120)o.x+=(s.x-o.x)*Math.min(1,dt*3.2)}
+    s.items=s.items.filter(o=>{
+      o.y+=o.v*dt*(s.slow&&o.kind==='tag'?.4:1);
+      const w=o.kind==='tag'?74:58;
+      if(o.y>H-178&&o.y<H-95&&Math.abs(o.x-s.x)<w){
+        if(o.kind==='good'){let n=margin(s,GOODS[o.i]);if(n>0)n=Math.round(n*mult(s));s.streak++;s.kT=2;s.top=Math.max(s.top,s.streak);if(s.streak%10===0)s.ev.push({e:'streak',n:s.streak,x:o.x,y:o.y-34});s.cash+=n;s.sold++;if(s.sold%5===0)s.salt=Math.min(5,s.salt+1);s.ev.push({e:'sale',n,i:o.i,k:s.streak,x:o.x,y:o.y})}
+        else if(o.kind==='pow'){if(o.i===0)s.shield=1;if(o.i===1)s.mag=6;if(o.i===2)s.slow=6;s.ev.push({e:'pow',i:o.i,x:o.x,y:o.y})}
+        else{const g=TAGS[o.i];
+          if(g.p>0&&s.shield){s.shield=0;s.ev.push({e:'block',x:o.x,y:o.y})}
+          else{const n=-Math.round(s.cash*g.p/100);s.cash+=n;if(g.p>0){s.streak=0;s.hits++;s.ate-=n}s.ev.push({e:g.p>0?'hit':'mura',n,x:o.x,y:o.y})}}
+        return false}
+      return o.y<H+50});
+    if(s.ev.some(e=>e.e==='streak')){ // Muning the cat helps every 10 catches in a row
+      const m=s.items.filter(o=>o.kind==='tag'&&TAGS[o.i].p>0&&o.y>40).sort((a,b)=>b.y-a.y)[0];
+      if(m){s.items.splice(s.items.indexOf(m),1);s.kills++;s.cat++;s.ev.push({e:'muning',x:m.x,y:m.y})}else s.salt=Math.min(5,s.salt+1)}
+    if(s.cash<MIN){s.mode='broke';return s}
+    if((s.time-=dt)<=0){s.time=0;s.items=[];s.shots=[];s.mag=s.slow=0;if(s.boss){s.boss=null;s.bossRes='takas';s.bite=Math.round(s.cash*.1);s.cash-=s.bite}
+      s.rent=Math.round(RENT*index(y));s.paid=s.debt;s.cash-=s.rent+s.debt;s.debt=0;s.mode=s.cash<MIN?'broke':y>=YEARS?'won':'choose'}
+    return s}
+  function decide(s,k){ // apply option k of the coming year's decision, then return what happened
+    const o=LEVELS[s.lv].steps[s.year].o[k],bad=o.risk&&rnd(s)<o.risk.p,fx=bad?o.risk.fx:o.fx,cash=s.cash;
+    if(fx.pct)s.cash=Math.round(s.cash*(1+fx.pct));
+    s.cash=Math.max(MIN,s.cash+(fx.cash||0));s.size*=fx.cost||1;s.price*=fx.price||1;s.rate*=fx.rate||1;s.debt+=fx.debt||0;
+    s.suki=Math.max(1,Math.min(5,s.suki+(fx.suki||0)));s.salt=Math.max(0,Math.min(5,s.salt+(fx.salt||0)));if(fx.shield)s.shield=1;
+    if(fx.guard!==undefined)s.guard.push(fx.guard);if(fx.goods)s.goods=fx.goods.slice();
+    s.picks.push(k);return{t:bad?o.risk.t:o.t,a:o.a,v:o.v,fx,dCash:s.cash-cash}}
+  function begin(s){s.year++;s.bossRes='';s.time=SECS;s.gT=.4;s.tT=1.6;s.mode='play'}
+  return{make,step,decide,begin,event,mult,index,margin,GOODS,TAGS,LEVELS,YEARS,SECS,H,MIN}})();
+if(typeof module!=='undefined')module.exports=RULES;
+</script>
+<script>
+{
+const R=RULES,$=i=>document.getElementById(i),cv=$('c'),X=cv.getContext('2d'),lo=document.createElement('canvas'),g=lo.getContext('2d'),H=R.H,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F='"Jersey 10",Nunito,sans-serif',peso=n=>(n<0?'−₱':'₱')+Math.abs(Math.round(n)).toLocaleString('en-PH');
+let W=720,k=1,K=1,gore=0,fire=false,labels=[],bits=[],queue=[],beat=0,beatT=0,bg=null,s,tx=360,keys={},paused=false,live=false,pops=[],shake=0,t=0,last=0,sound=true,ac=null,vib=true,sq=0,bump=0,stars=[0,0,0],msg=null;
+try{stars=(JSON.parse(localStorage.getItem('bbm-stars'))||[0,0,0]).slice(0,3).map(n=>Math.max(0,Math.min(3,n|0)));vib=localStorage.getItem('bbm-vib')!=='0'}catch{}
+
+const BADGES=[['Asintado',s=>s.kills>=12,'umasin ng 12 halimaw'],['Tuloy-tuloy',s=>s.top>=20,'sumalo ng 20 na sunod-sunod'],['Kaibigan ni Muning',s=>s.cat>=2,'patulungin si Muning nang 2 beses'],['Pabagsak ng boss',s=>s.bossWins>=1,'talunin ang boss'],['Makunat',s=>s.hits<=2,'huwag makagat nang higit sa 2 beses']];
+const LAND=$('sign').innerHTML;
+
+/* drawing helpers */
+const P=(c,f,x=g)=>{x.fillStyle=c;x.beginPath();f(x);x.fill()};
+const rr=(x,a,b,w,h,r)=>x.roundRect(a,b,w,h,r);
+const ell=(c,a,b,w,h,r=0,x=g)=>P(c,q=>q.ellipse(a,b,w,h,r,0,7),x);
+const txt=(q,a,b,z,c,x=g,al='center')=>{x.font='400 '+Math.round(z*1.22)+'px '+F;x.textAlign=al;x.textBaseline='middle';x.fillStyle=c;x.fillText(q,a,b)};
+
+function good(i,x,y,z=1,c=g){c.save();c.translate(x,y);c.scale(z,z);
+ if(i===0){ell('#d92b1c',0,2,22,19,0,c);ell('#ff6a4a',-7,-4,7,5,-.5,c);c.strokeStyle='#2f7d32';c.lineWidth=4;c.lineCap='round';for(let a=0;a<5;a++){c.beginPath();c.moveTo(0,-14);c.lineTo(Math.cos(a*1.256-1.57)*12,-14+Math.sin(a*1.256-1.57)*7);c.stroke()}}
+ if(i===1){ell('#f5a300',0,0,25,17,.45,c);ell('#ffd04a',-6,-5,13,7,.45,c);P('#3f8f35',q=>{q.moveTo(-18,-13);q.quadraticCurveTo(-14,-30,4,-25);q.quadraticCurveTo(-4,-14,-18,-13)},c)}
+ if(i===2){P('#7f9bb0',q=>{q.moveTo(22,0);q.lineTo(40,-15);q.lineTo(35,0);q.lineTo(40,15)},c);ell('#a9c0d0',-4,0,32,14,0,c);P('#e8f1f6',q=>q.ellipse(-4,2,30,11,0,0,3.14),c);P('#7f9bb0',q=>{q.moveTo(-6,-13);q.lineTo(8,-22);q.lineTo(12,-11)},c);ell('#fff',-24,-3,5,5,0,c);ell('#1c1a17',-24,-3,2.6,2.6,0,c);c.strokeStyle='#7f9bb0';c.lineWidth=2;c.beginPath();c.arc(-22,0,12,-.9,.9);c.stroke()}
+ if(i===3){P('#e9dcc0',q=>{q.moveTo(-18,-16);q.quadraticCurveTo(-28,22,-16,25);q.lineTo(16,25);q.quadraticCurveTo(28,22,18,-16)},c);P('#cdbb93',q=>{q.moveTo(7,-16);q.quadraticCurveTo(13,20,6,25);q.lineTo(16,25);q.quadraticCurveTo(28,22,18,-16)},c);P('#fff',q=>q.ellipse(0,-16,18,8,0,0,7),c);P('#1f6fb5',q=>rr(q,-17,0,34,13,2),c);P('#fff',q=>{q.rect(-12,4,24,3);q.rect(-8,9,16,2)},c)}
+ if(i===4){P('#b34a86',q=>{q.moveTo(0,-26);q.quadraticCurveTo(5,-14,18,-8);q.quadraticCurveTo(28,8,14,20);q.lineTo(-14,20);q.quadraticCurveTo(-28,8,-18,-8);q.quadraticCurveTo(-5,-14,0,-26)},c);c.strokeStyle='#e08fc0';c.lineWidth=2.5;for(const m of[-10,0,10]){c.beginPath();c.moveTo(m*.3,-14);c.quadraticCurveTo(m*1.7,4,m*.6,19);c.stroke()}ell('#ffd6ee',-9,0,3,6,.3,c)}
+ if(i===5){ell('#4f9e45',0,2,26,22,0,c);ell('#8fd07a',0,0,20,18,0,c);ell('#c9efb0',-3,-3,12,11,0,c);c.strokeStyle='#4f9e45';c.lineWidth=2.5;for(const a of[-2.4,-1.57,-.7,.5,2.6]){c.beginPath();c.moveTo(0,2);c.quadraticCurveTo(Math.cos(a)*10+4,Math.sin(a)*10,Math.cos(a)*21,Math.sin(a)*18+1);c.stroke()}}
+ if(i===6){ell('#d11f35',-8,3,15,18,0,c);ell('#d11f35',8,3,15,18,0,c);ell('#ff8a86',-11,-3,4,7,.3,c);c.strokeStyle='#5b3a1e';c.lineWidth=4;c.beginPath();c.moveTo(0,-12);c.lineTo(3,-24);c.stroke();ell('#5fae4a',12,-20,9,5,-.4,c)}
+ if(i===7){P('#c4ccd2',q=>rr(q,-22,-18,44,36,5),c);P('#d5203a',q=>q.rect(-22,-10,44,20),c);P('#eef3f6',q=>{q.rect(-22,-18,44,5);q.rect(-22,13,44,5)},c);ell('#fff6df',-2,0,11,5,0,c);P('#fff6df',q=>{q.moveTo(8,0);q.lineTo(16,-6);q.lineTo(16,6)},c)}
+ if(i===8){P('#e0a800',q=>{q.moveTo(-13,-8);q.lineTo(-6,-16);q.lineTo(6,-16);q.lineTo(13,-8);q.lineTo(13,26);q.lineTo(-13,26)},c);P('#ffd84a',q=>q.rect(-9,-5,6,28),c);P('#c0152e',q=>q.rect(-7,-26,14,10),c);P('#fff8e1',q=>q.rect(-13,4,26,13),c);ell('#e0a800',0,10,4,5,0,c)}
+ c.restore()}
+
+function tag(o){const d=R.TAGS[o.i],up=d.p>0,f=calm?0:Math.sin(t*11+o.x)*12,a=up?'#c0152e':'#1f7a3a',b=up?'#5c0a18':'#0e4420';g.save();g.translate(o.x,o.y);
+ for(const m of[-1,1])P(b,q=>{q.moveTo(m*40,-14);q.quadraticCurveTo(m*62,-46-f,m*88,-34-f);q.lineTo(m*82,-12-f*.5);q.lineTo(m*72,-16);q.lineTo(m*68,8);q.lineTo(m*58,2);q.lineTo(m*46,20)});
+ for(const m of[-1,1])P('#f3e6e2',q=>{q.moveTo(m*30,-34);q.quadraticCurveTo(m*40,-44,m*34,-56);q.quadraticCurveTo(m*20,-46,m*16,-36)});
+ P(a,q=>{q.ellipse(0,-28,34,18,0,3.14,6.29);q.lineTo(54,-28);q.lineTo(54,26);q.lineTo(-54,26);q.lineTo(-54,-28)});P(b,q=>q.rect(-54,18,108,8));
+ for(const m of[-1,1]){P('#ffe14a',q=>{q.moveTo(m*4,-28);q.lineTo(m*21,-39);q.lineTo(m*19,-27)});P('#120709',q=>q.rect(m*12-2,-34,4,6))}
+ for(const m of[-30,-10,10,30])P('#f3e6e2',q=>{q.moveTo(m-7,24);q.lineTo(m+7,24);q.lineTo(m,24+(Math.abs(m)>20?18:9))});g.restore();
+ labels.push([(up?'+':'−')+Math.abs(d.p)+'%',o.x,o.y-9,27],[d.t,o.x,o.y+11,15])}
+
+function payong(x,y,z=1){g.save();g.translate(x,y);g.scale(z,z);g.strokeStyle='#5b3a1e';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(0,-26);g.lineTo(0,22);g.arc(-7,22,7,0,2.8);g.stroke();
+ P('#ffd23f',q=>{q.moveTo(-42,2);q.quadraticCurveTo(-34,-38,0,-38);q.quadraticCurveTo(34,-38,42,2);q.quadraticCurveTo(28,-8,14,2);q.quadraticCurveTo(0,-8,-14,2);q.quadraticCurveTo(-28,-8,-42,2)});
+ P('#0f8f88',q=>{q.moveTo(-14,2);q.quadraticCurveTo(-13,-28,0,-38);q.quadraticCurveTo(13,-28,14,2);q.quadraticCurveTo(0,-8,-14,2)});g.restore()}
+
+function bayong(x,y,z=1){g.save();g.translate(x,y);g.scale(z,z);g.strokeStyle='#ffd23f';g.lineWidth=5;g.beginPath();g.arc(0,-12,15,3.14,6.29);g.stroke();P('#2fa36b',q=>{q.moveTo(-26,-12);q.lineTo(26,-12);q.lineTo(20,26);q.lineTo(-20,26)});for(let i=0;i<3;i++)P(i%2?'#ff5a8a':'#ffd23f',q=>q.rect(-23+i*2,-6+i*10,46-i*4,5));g.restore()}
+function kape(x,y,z=1){g.save();g.translate(x,y);g.scale(z,z);g.strokeStyle='#f3e6e2';g.lineWidth=5;g.beginPath();g.arc(20,4,9,-1.5,1.5);g.stroke();P('#f3e6e2',q=>{q.moveTo(-20,-12);q.lineTo(20,-12);q.lineTo(16,22);q.lineTo(-16,22)});ell('#6b3a1e',0,-12,20,6);P('#d5203a',q=>q.rect(-18,2,36,7));g.strokeStyle='#fff';g.lineWidth=3;for(const m of[-8,6]){g.beginPath();g.moveTo(m,-22);g.quadraticCurveTo(m+7,-29,m,-38);g.stroke()}g.restore()}
+const pow=o=>[payong,bayong,kape][o.i](o.x,o.y);
+let leap=null;
+function muning(dt){let x=W-58,y=494,a=0;if(leap){leap.t+=dt;const p=leap.t/.75;if(p>=1)leap=null;else{const m=Math.sin(p*3.14);x+=(leap.x-x)*m;y+=(leap.y-y)*m;a=p<.5?.5:-.4}}
+ g.save();g.translate(x,y);g.rotate(a);const c='#0b0507',w=calm?0:Math.sin(t*3)*8;if(a)ell('#5c0a18',0,2,40,21);g.strokeStyle=c;g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(28,2);g.quadraticCurveTo(48,-2,44,-20+w);g.stroke();
+ ell(c,0,0,34,15);ell(c,-26,-7,15,13);P(c,q=>{q.moveTo(-39,-12);q.lineTo(-37,-28);q.lineTo(-26,-18);q.moveTo(-26,-18);q.lineTo(-15,-28);q.lineTo(-13,-12)});
+ if(a)for(const m of[-20,14])ell(c,m,14,6,10);
+ const k=!calm&&t%4<.15?1:4;ell('#ffe14a',-31,-7,4,k);ell('#ffe14a',-20,-7,4,k);if(k>1){P(c,q=>{q.rect(-32,-10,2,7);q.rect(-21,-10,2,7)})}g.restore()}
+function boss(b){g.save();g.translate(b.x,b.y);g.scale(1.9,1.9);tag({i:0,x:0,y:0});labels.splice(-2);
+ P('#ffd23f',q=>{q.moveTo(-18,-44);q.lineTo(-22,-62);q.lineTo(-10,-53);q.lineTo(0,-66);q.lineTo(10,-53);q.lineTo(22,-62);q.lineTo(18,-44)});if(b.flash){g.globalAlpha=.6;P('#fff',q=>q.rect(-54,-28,108,54));g.globalAlpha=1}g.restore();
+ labels.push([R.LEVELS[s.lv].boss[0],b.x,b.y-22,20],[R.LEVELS[s.lv].boss[1],b.x,b.y+8,27]);for(let i=0;i<b.max;i++)P(i<b.hp?'#ffe14a':'#3a0c14',q=>q.rect(b.x-b.max*9+i*18+2,b.y+30,14,9))}
+function rain(){g.strokeStyle='rgba(190,205,230,.45)';g.lineWidth=2;const w=Math.sin(s.time*.8);g.beginPath();for(let i=0;i<70;i++){const x=(i*97+t*w*150)%W,y=(i*61+t*720)%H;g.moveTo(x<0?x+W:x,y);g.lineTo((x<0?x+W:x)+w*10,y+18)}g.stroke()}
+
+function vendor(x,mood,run){const y=H-32,b=calm?0:Math.sin(t*(run?18:3))*(run?3:1.5);g.save();g.translate(x,y);
+ ell('rgba(0,0,0,.3)',0,2,52,9);if(!calm&&sq)g.scale(1+Math.sin(sq*9)*sq*.1,1-Math.sin(sq*9)*sq*.12);
+ const l=run?Math.sin(t*18)*7:0;P('#8a4b2a',q=>{rr(q,-19,-26+Math.min(0,l),11,24,4);rr(q,8,-26+Math.min(0,-l),11,24,4)});P('#d7261e',q=>{rr(q,-24,-6+Math.min(0,l),20,8,4);rr(q,5,-6+Math.min(0,-l),20,8,4)});
+ g.translate(0,b);
+ P('#e0567f',q=>{q.moveTo(-26,-84);q.quadraticCurveTo(-42,-30,-36,-20);q.lineTo(36,-20);q.quadraticCurveTo(42,-30,26,-84)});
+ for(const[a,c]of[[-29,-34],[-25,-60],[29,-34],[25,-62]])ell('#ffd23f',a,c,4,4);
+ P('#fff8e1',q=>{q.moveTo(-17,-80);q.lineTo(17,-80);q.lineTo(23,-26);q.lineTo(-23,-26)});P('#0f8f88',q=>rr(q,-14,-50,28,18,3));txt('₱',0,-41,15,'#fff');
+ // arms up to the bilao
+ g.strokeStyle='#a8623a';g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(-24,-78);g.quadraticCurveTo(-50,-82,-43,-120);g.moveTo(24,-78);g.quadraticCurveTo(50,-82,43,-120);g.stroke();
+ // head
+ ell('#2a1a14',0,-104,24,23);ell('#2a1a14',19,-90,9,9);ell('#b56c41',0,-100,19,20);
+ P('#0f5fa8',q=>{q.moveTo(-22,-107);q.quadraticCurveTo(0,-128,22,-107);q.quadraticCurveTo(0,-114,-22,-107)});
+ if(mood<0){g.strokeStyle='#1c1a17';g.lineWidth=3;g.beginPath();for(const a of[-8,8]){g.moveTo(a-3,-103);g.lineTo(a+3,-97);g.moveTo(a+3,-103);g.lineTo(a-3,-97)}g.stroke();ell('#1c1a17',0,-88,5,4)}
+ else{ell('#1c1a17',-8,-100,2.8,3.6);ell('#1c1a17',8,-100,2.8,3.6);ell('#e08a6a',-12,-93,4,2.5);ell('#e08a6a',12,-93,4,2.5);g.strokeStyle='#1c1a17';g.lineWidth=2.5;g.beginPath();g.arc(0,-95,6,.4,2.74);g.stroke()}
+ // bilao
+ ell('#8b5a24',0,-128,56,15);ell('#d9a14f',0,-131,56,14);ell('#f0c987',0,-132,46,10);g.strokeStyle='#c48b3c';g.lineWidth=1.5;for(let a=-30;a<=30;a+=15){g.beginPath();g.moveTo(a-7,-139);g.lineTo(a+7,-125);g.moveTo(a+7,-139);g.lineTo(a-7,-125);g.stroke()}
+ const n=Math.min(4,s?s.sold:3);for(let a=0;a<n;a++)good(s?s.goods[a%s.goods.length]:[0,1,0,1][a],-27+a*18,-140,.55);
+ g.restore();
+ if(s&&s.shield)payong(x,H-196,1.25)}
+
+function sky(c,mx,my,r){ // night sky and the polished moon: white crown, red body, black limb
+ let q=c.createLinearGradient(0,0,0,H);q.addColorStop(0,'#070305');q.addColorStop(.32,'#2c0812');q.addColorStop(.6,'#6d1424');c.fillStyle=q;c.fillRect(0,0,W,H);
+ for(let i=0;i<46;i++)P('rgba(255,235,230,'+(.25+i%4*.17)+')',a=>a.rect((i*137.5)%W,62+(i*53)%190,i%5?2:3,i%5?2:3),c);
+ q=c.createRadialGradient(mx,my,r*.8,mx,my,r*2.9);q.addColorStop(0,'rgba(255,120,120,.62)');q.addColorStop(.35,'rgba(225,40,60,.26)');q.addColorStop(1,'rgba(200,20,40,0)');c.fillStyle=q;c.fillRect(mx-r*3,my-r*3,r*6,r*6);
+ c.save();c.beginPath();c.arc(mx,my,r,0,7);c.clip();
+ q=c.createRadialGradient(mx-r*.38,my-r*.42,r*.05,mx-r*.12,my-r*.12,r*1.22);for(const[a,b]of[[0,'#fffdf9'],[.24,'#ffe9e1'],[.42,'#ffb3aa'],[.6,'#ee4a58'],[.77,'#a81228'],[.92,'#3d0711'],[1,'#0d0204']])q.addColorStop(a,b);c.fillStyle=q;c.fillRect(mx-r,my-r,r*2,r*2);
+ for(const[u,v,w]of[[-.1,-.5,.2],[.3,-.18,.27],[-.5,.05,.16],[.02,.2,.13],[-.22,.52,.24],[.42,.42,.15],[-.62,-.32,.09],[.12,-.76,.1],[.6,.06,.1],[-.3,-.16,.08]]){const x=mx+u*r,y=my+v*r,z=w*r;ell('rgba(120,10,28,.36)',x,y,z,z*.86,0,c);ell('rgba(30,2,8,.32)',x-z*.13,y-z*.13,z*.8,z*.68,0,c);ell('rgba(190,40,54,.42)',x+z*.08,y+z*.1,z*.64,z*.52,0,c);c.strokeStyle='rgba(255,240,235,.55)';c.lineWidth=Math.max(1.5,z*.1);c.beginPath();c.arc(x,y,z*.95,.3,1.9);c.stroke()}
+ c.restore();c.strokeStyle='rgba(255,240,236,.85)';c.lineWidth=2.5;c.beginPath();c.arc(mx,my,r-1,2.7,5.3);c.stroke()}
+
+let moon={x:0,y:0,r:70},sceneLv=0;
+function clouds(){ // thin black wisps drift across the moon
+ g.save();g.beginPath();g.arc(moon.x,moon.y,moon.r,0,7);g.clip();const d=calm?0:t*9;for(let i=0;i<3;i++){const x=moon.x-moon.r*2+((d*(1+i*.35)+i*95)%(moon.r*4)),y=moon.y-moon.r*.35+i*moon.r*.42;for(const[a,b,w]of[[0,0,44],[26,4,34],[-28,5,30]])ell('rgba(10,2,5,.42)',x+a,y+b,w,5+i,0)}g.restore()}
+
+function scene(){ // static background, painted once per size and level
+ bg=document.createElement('canvas');bg.width=lo.width;bg.height=lo.height;const c=bg.getContext('2d');c.scale(k,k);
+ const v=sceneLv=s?s.lv:sceneLv,L=Math.max(2,Math.round(W/240));let q;
+ moon={x:L%2?W*(.5-.5/L):W/2,y:v===2?172:158,r:Math.min(v===2?82:72,W*.19)};sky(c,moon.x,moon.y,moon.r);
+ if(v===0){
+  for(let i=-1;i<W/130+1;i++){P(i%2?'#14060b':'#1c0910',a=>{a.moveTo(i*130,300);a.lineTo(i*130,252+i%3*10);a.lineTo(i*130+65,222);a.lineTo(i*130+130,252);a.lineTo(i*130+130,300)},c);P(i%3?'#ff9a3c':'#3a1119',a=>a.rect(i*130+42,262,18,20),c)}
+  c.strokeStyle='#0b0507';c.lineWidth=2;for(let i=0;i<2;i++){c.beginPath();c.moveTo(0,206+i*9);c.quadraticCurveTo(W/2,262+i*10,W,200+i*11);c.stroke()}
+  const names=['GULAY','ISDA','PRUTAS','BIGAS'],cols=['#0f8f88','#c9372c','#e08a00','#1f6fb5'],n=Math.max(2,Math.round(W/210)),w=W/n;
+  for(let i=0;i<n;i++){const x=i*w,j=i%4;P('#6d4327',a=>{a.rect(x+10,270,7,190);a.rect(x+w-17,270,7,190)},c);P('#7c4d2c',a=>a.rect(x+17,310,w-34,90),c);
+   for(let m=0;m<6;m++)P(m%2?'#fff8e1':cols[j],a=>{const v=w/6;a.moveTo(x+m*v+(3-m)*4,258);a.lineTo(x+(m+1)*v+(2-m)*4,258);a.lineTo(x+(m+1)*v,304);a.arc(x+(m+.5)*v,304,v/2,0,3.14)},c);
+   P('#fff8e1',a=>rr(a,x+w/2-46,330,92,28,3),c);txt(names[j],x+w/2,345,25,'#1c1a17',c);
+   for(let r=0;r<2;r++)for(let m=0;m<Math.floor((w-50)/27);m++)good([0,2,1,3][j],x+38+m*27+r*11,396+r*15,.62,c);
+   P('#9a6236',a=>a.rect(x+6,418,w-12,48),c);P('#7c4d2c',a=>{a.rect(x+6,434,w-12,3);a.rect(x+6,450,w-12,3)},c)}}
+ if(v===1){ // mountains, a long shed and loaded trucks
+  P('#16060c',a=>{a.moveTo(0,300);a.lineTo(0,236);a.lineTo(W*.16,204);a.lineTo(W*.3,246);a.lineTo(W*.62,214);a.lineTo(W*.82,186);a.lineTo(W,232);a.lineTo(W,300)},c);
+  P('#4a3a40',a=>{a.moveTo(-10,304);a.lineTo(W*.06,262);a.lineTo(W*.94,262);a.lineTo(W+10,304)},c);c.strokeStyle='#2c2025';c.lineWidth=3;for(let x=0;x<W;x+=24){c.beginPath();c.moveTo(x+6,264);c.lineTo(x,303);c.stroke()}
+  P('#241318',a=>a.rect(0,304,W,160),c);P('#fff8e1',a=>rr(a,W/2-92,272,184,30,3),c);txt('BAGSAKAN',W/2,288,27,'#1c1a17',c);
+  const n=Math.max(1,Math.round(W/330)),w=W/n;for(let i=0;i<n;i++){const x=i*w+w/2-132,cc=['#1f6fb5','#0f8f88','#c9372c'][i%3];
+   for(let r=0;r<3;r++)for(let m=0;m<6-r;m++)good(r===2?5:i%2?4:3,x+30+m*29+r*14,382-r*26,.85,c);
+   P('#7c4d2c',a=>a.rect(x+8,392,182,34),c);P('#9a6236',a=>{for(let m=0;m<3;m++)a.rect(x+8,395+m*11,182,6)},c);
+   P(cc,a=>{a.moveTo(x+192,426);a.lineTo(x+192,350);a.lineTo(x+232,350);a.lineTo(x+250,386);a.lineTo(x+264,390);a.lineTo(x+264,426)},c);P('#bfe3ee',a=>{a.moveTo(x+202,360);a.lineTo(x+228,360);a.lineTo(x+240,386);a.lineTo(x+202,386)},c);P('#ffe14a',a=>a.rect(x+256,398,8,10),c);P('#fff8e1',a=>a.rect(x+192,412,72,5),c);
+   for(const m of[44,150,232]){ell('#0b0507',x+m,436,19,19,0,c);ell('#8a8086',x+m,436,8,8,0,c)}}}
+ if(v===2){ // sea, moonlight, container ship and crane
+  q=c.createLinearGradient(0,262,0,464);q.addColorStop(0,'#5a1020');q.addColorStop(1,'#12060b');c.fillStyle=q;c.fillRect(0,262,W,202);
+  for(let i=0;i<26;i++){const y=268+i*7,w=(1+Math.abs(Math.sin(i*2.3)))*(14+i*1.5);P(i%3?'rgba(255,150,140,.55)':'rgba(255,240,235,.75)',a=>a.rect(moon.x-w+Math.sin(i*5)*9,y,w*2,2.6),c)}
+  const x=W*.5-190+(W<500?20:-40);P('#0b0507',a=>{a.moveTo(x,352);a.lineTo(x+400,352);a.lineTo(x+372,412);a.lineTo(x+34,412)},c);P('#a81228',a=>{a.moveTo(x+20,390);a.lineTo(x+383,390);a.lineTo(x+372,412);a.lineTo(x+34,412)},c);
+  const cs=['#c9372c','#0f8f88','#e08a00','#1f6fb5','#8a5a9a'];for(let r=0;r<3;r++)for(let m=0;m<6-(r===2?2:0);m++){const a0=x+70+m*46,b0=326-r*26;P(cs[(m*2+r*3)%5],a=>a.rect(a0,b0,44,24),c);P('rgba(0,0,0,.25)',a=>{for(let e=0;e<5;e++)a.rect(a0+5+e*8,b0+3,3,18)},c)}
+  P('#e8dcd6',a=>{a.rect(x+18,300,40,52);a.rect(x+26,282,24,18)},c);P('#ffe14a',a=>{for(let e=0;e<3;e++)a.rect(x+23+e*11,308,6,7)},c);
+  const z=W<500?W-54:W-120;c.strokeStyle='#e08a00';c.lineWidth=7;c.beginPath();c.moveTo(z,462);c.lineTo(z,226);c.lineTo(z-150,226);c.moveTo(z+34,462);c.lineTo(z+34,240);c.lineTo(z,226);c.stroke();c.lineWidth=3;c.beginPath();for(let e=0;e<7;e++){c.moveTo(z,250+e*30);c.lineTo(z+34,280+e*30)}c.moveTo(z-110,226);c.lineTo(z-110,268);c.stroke();P('#0f8f88',a=>a.rect(z-134,268,48,25),c);
+  P('#fff8e1',a=>rr(a,14,424,160,30,3),c);txt('PANTALAN',94,440,27,'#1c1a17',c)}
+ // floor
+ q=c.createLinearGradient(0,460,0,H);q.addColorStop(0,v===2?'#7a5a48':v===1?'#6a5a5e':'#7a4a55');q.addColorStop(1,v===2?'#3d2a24':v===1?'#3a2e34':'#4a2a36');c.fillStyle=q;c.fillRect(0,462,W,H);
+ c.strokeStyle='rgba(20,10,15,.5)';c.lineWidth=2;if(v===2)for(let y=480;y<H;y+=24)c.strokeRect(-5,y,W+10,0);else{for(const y of[486,520,568])c.strokeRect(-5,y,W+10,0);for(let i=-8;i<16;i++){c.beginPath();c.moveTo(W/2+(i-4)*62,462);c.lineTo(W/2+(i-4)*140,H);c.stroke()}}
+ for(const[a,b,e]of[[.2,530,70],[.72,596,95]]){ell('rgba(255,200,200,.25)',W*a,b,e,9,0,c);ell('rgba(255,245,240,.3)',W*a+10,b-1,e*.45,4,0,c)}
+ const x=W-58;P('#5c3a22',a=>rr(a,x-44,506,88,46,4),c);P('#2a1a10',a=>{for(let i=0;i<4;i++)rr(a,x-37+i*20,515,13,28,2)},c);
+ c.globalCompositeOperation='multiply';c.fillStyle=v===2?'#a87078':'#8c5560';c.fillRect(0,300,W,H);c.globalCompositeOperation='source-over';
+ for(const[a,b,e]of[[.3,560,60],[.66,520,44],[.86,612,70]]){ell('#8e1024',W*a,b,e,8,0,c);ell('#d5203a',W*a-e*.3,b-2,e*.3,3,0,c)}
+ // front awning and red lamps
+ const A=[['#4a0a16','#8e1024'],['#2a3338','#56646a'],['#0c2f4a','#1f5f8e']][v];
+ for(let i=0;i<W/60;i++)P(A[i%2],a=>{a.moveTo(i*60,0);a.lineTo(i*60+60,0);a.lineTo(i*60+60,34);a.quadraticCurveTo(i*60+30,62,i*60,34)},c);P('rgba(0,0,0,.16)',a=>a.rect(0,0,W,10),c);
+ for(let i=0;i<L;i++){const a=(i+.5)*W/L;const z=c.createRadialGradient(a,132,4,a,150,95);z.addColorStop(0,'rgba(255,120,80,.5)');z.addColorStop(1,'rgba(255,60,40,0)');c.fillStyle=z;c.fillRect(a-100,60,200,200);c.strokeStyle='#1c1a17';c.lineWidth=3;c.beginPath();c.moveTo(a,40);c.lineTo(a,94);c.stroke();ell('#fff6c9',a,126,12,12,0,c);P('#d7261e',b=>{b.moveTo(a-10,92);b.lineTo(a+10,92);b.quadraticCurveTo(a+18,112,a+34,124);b.lineTo(a-34,124);b.quadraticCurveTo(a-18,112,a-10,92)},c);P('#ff6a4a',b=>{b.moveTo(a-6,95);b.lineTo(a-1,95);b.quadraticCurveTo(a-8,113,a-19,121);b.lineTo(a-26,121)},c)}}
+
+function size(){const b=cv.parentElement,h=b.clientHeight||600,w=b.clientWidth||400,d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;lo.width=Math.ceil(w/2);lo.height=Math.ceil(h/2);
+ let nw=w/(h/H);k=lo.height/H;K=cv.height/H;
+ nw=Math.max(200,nw);const f=nw/W;W=nw;tx*=f;if(s){s.W=W;s.x*=f;s.items.forEach(o=>o.x*=f)}scene();draw(0)}
+
+function draw(dt){labels=[];g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.setTransform(k,0,0,k,0,0);clouds();
+ if(shake>0&&!calm)g.translate(Math.sin(t*70)*shake*12,0);
+ muning(dt);
+ if(s)for(const o of s.items)o.kind==='good'?good(o.i,o.x,o.y,1.15):o.kind==='tag'?tag(o):pow(o);
+ if(s&&s.boss)boss(s.boss);
+ if(s&&s.mode==='play'&&R.event(s)==='bagyo'&&!calm)rain();
+ if(s)for(const b of s.shots){for(let i=0;i<7;i++)P('#fff',q=>q.rect(b.x+Math.sin(i*2.4+t*20)*(4+i*1.6)-3,b.y+i*5,6,6))}
+ for(const b of bits){b.a-=dt;b.x+=b.u*dt;b.y+=b.v*dt;b.v+=700*dt;P(b.c,q=>q.rect(b.x,b.y,b.z,b.z))}bits=bits.filter(b=>b.a>0);
+ const x=s?s.x:W/2;if(s&&s.mag){g.strokeStyle='rgba(120,240,160,.6)';g.lineWidth=4;g.beginPath();g.ellipse(x,H-165,70+(t*60)%50,20,0,0,7);g.stroke()}vendor(x,shake>0||s?.mode==='broke'?-1:1,live&&!paused&&Math.abs(tx-x)>6);
+ if(s&&s.mode==='play'&&R.event(s)==='brownout'&&s.time<R.SECS-1.5){const z=g.createRadialGradient(x,H-150,70,x,H-170,330),f=calm?.86:.84+Math.sin(t*9)*.03;z.addColorStop(0,'rgba(5,1,3,0)');z.addColorStop(1,'rgba(5,1,3,'+f+')');g.fillStyle=z;g.fillRect(0,0,W,H)}
+ // lift the chunky pixels to the screen, then sharp lettering on top
+ X.setTransform(1,0,0,1,0,0);X.imageSmoothingEnabled=false;{const m=calm?0:bump*9*(cv.height/H),u=Math.sin(t*63)*m,v=Math.cos(t*51)*m;X.drawImage(lo,u-m,v-m,cv.width+m*2,cv.height+m*2)}X.setTransform(K,0,0,K,0,0);
+ for(const l of labels)txt(l[0],l[1],l[2],l[3],'#fff',X);
+ const low=live&&s&&s.cash<200?.35:0;gore=Math.max(0,gore-dt);const G=Math.max(low,Math.min(1,gore*1.6));
+ if(G>0){X.globalAlpha=G*.9;P('#a80f26',q=>{q.moveTo(0,0);q.lineTo(W,0);q.lineTo(W,20);for(let i=Math.ceil(W/34);i>=0;i--){const L=(18+Math.abs(Math.sin(i*7.3))*110)*G;q.lineTo(i*34+17,14);q.bezierCurveTo(i*34+12,L,i*34+12,L+14,i*34+6,L+14);q.bezierCurveTo(i*34,L+14,i*34,L,i*34-4,14)}q.lineTo(0,14)},X);X.globalAlpha=1}
+ for(const p of pops){p.a-=dt;p.y-=50*dt;X.globalAlpha=Math.max(0,Math.min(1,p.a*2));X.lineWidth=6;X.strokeStyle='#120709';X.font='400 '+Math.round(p.z*1.22)+'px '+F;X.textAlign='center';X.lineJoin='round';const hw=Math.min(W/2,X.measureText(p.q).width/2+8),px=Math.max(hw,Math.min(W-hw,p.x));X.strokeText(p.q,px,p.y);txt(p.q,px,p.y,p.z,p.c,X)}X.globalAlpha=1;pops=pops.filter(p=>p.a>0);
+ if(s&&s.mode==='play'){
+  const st=s.streak>=2?'Sunod-sunod: '+s.streak+(R.mult(s)>1?'  x'+R.mult(s):''):'';if(st)txt(st,16,W<520?80:H-36,20,R.mult(s)>1?'#ffe14a':'#f3e6e2',X,'left');
+  const pw=[s.shield&&'Payong',s.mag&&'Bayong '+Math.ceil(s.mag),s.slow&&'Kape '+Math.ceil(s.slow)].filter(Boolean).join('  ');if(pw)txt(pw,W-16,H-36,18,'#7df08a',X,'right');P('rgba(28,26,23,.55)',q=>rr(q,14,H-18,W-28,9,0),X);P('#d5203a',q=>rr(q,14,H-18,Math.max(1,(W-28)*s.time/R.SECS),9,0),X)}
+ if((!msg||msg.a<=0)&&queue.length)msg=queue.shift();
+ if(msg&&(msg.a-=dt)>0){const lines=wrap(msg.q,Math.min(W-70,430),17);const h=lines.length*22+18,w=Math.min(W-32,470);P('#120709',q=>rr(q,W/2-w/2,176,w,h,0),X);lines.forEach((l,i)=>txt(l,W/2,196+i*22,17,'#f3e6e2',X))}
+ if(paused&&live)txt('Pahinga muna',W/2,H/2-40,44,'#fff',X)}
+function wrap(q,w,z){X.font='400 '+Math.round(z*1.22)+'px '+F;const o=[];let l='';for(const a of q.split(' ')){if(X.measureText(l+a).width>w){o.push(l.trim());l=''}l+=a+' '}o.push(l.trim());return o}
+
+/* sound: every kind of food has its own voice */
+function beep(f,to,d,type='triangle',v=.12,at=0){if(!sound||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);a.gain.setValueAtTime(.0001,n);a.gain.exponentialRampToValueAtTime(v,n+.008);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d+.02)}
+let nb=null;
+function hiss(d,f,v=.12,at=0,Q=1.2){if(!sound||!ac)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const o=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain(),n=ac.currentTime+at;o.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=Q;a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(b).connect(a).connect(ac.destination);o.start(n,Math.random()*.2,d+.02)}
+const FOOD=[
+ ()=>{beep(520,130,.13,'sine',.22);hiss(.09,700,.16,.02)},                                              // kamatis: plop
+ ()=>{beep(260,760,.1,'triangle',.18);beep(760,380,.12,'triangle',.14,.1);beep(380,560,.1,'triangle',.1,.22)}, // mangga: boing
+ ()=>{beep(420,900,.07,'sine',.18);beep(600,1300,.07,'sine',.16,.08);beep(800,1700,.06,'sine',.12,.16);hiss(.14,2600,.06)}, // bangus: blub blub
+ ()=>{for(let i=0;i<3;i++)hiss(.06,5200,.17,i*.07,.8)},                                                 // bigas: shaka shaka
+ ()=>{beep(700,1500,.09,'sine',.13);beep(1500,900,.13,'sine',.12,.09)},                                 // sibuyas: squeak
+ ()=>{for(let i=0;i<4;i++)hiss(.04,1300-i*170,.24,i*.045,2)},                                           // repolyo: crunch
+ ()=>{hiss(.05,2100,.26,0,2.5);hiss(.07,1300,.2,.06,2.5);beep(880,1180,.09,'sine',.1,.12)},              // mansanas: bite
+ ()=>{beep(2100,2080,.22,'sine',.1);beep(3170,3150,.16,'sine',.06);beep(1400,1390,.1,'square',.03)},     // sardinas: ting
+ ()=>{for(let i=0;i<3;i++)beep(230+i*55,150+i*45,.09,'sine',.24,i*.1)}];                                // mantika: glug glug
+const PENTA=[523,587,659,784,880,1047,1175,1319,1568,1760];
+const JUICE=['#ff4a35','#ffc02e','#bfe0f0','#fff6df','#e58ac0','#8fe07a','#ff5a5a','#cfd8dc','#ffd84a'],HOY=['Ayos!','Sarap!','Presko!','Suki!','Astig!','Panalo!'];
+const buzz=p=>{if(vib&&live)try{navigator.vibrate?.(p)}catch{}};
+const burst=(e,c,n)=>{for(let i=0;i<n;i++)bits.push({x:e.x,y:e.y,u:(Math.random()-.5)*420,v:-Math.random()*300,z:4+Math.random()*7,c,a:.5+Math.random()*.6})};
+const BASS=[[110,110,131,110,98,98,82.4,98],[98,98,117,131,87.3,87.3,98,110],[82.4,82.4,98,110,73.4,73.4,82.4,123]],
+ TUNE=[[0,0,440,0,523,0,494,440,0,392,0,330,0,0,392,0],[392,0,392,466,0,523,0,466,392,0,349,0,392,0,0,0],[0,330,392,0,494,0,440,0,392,0,330,294,0,330,0,0]];
+function music(dt){if((beatT-=dt)>0)return;beatT+=s.boss?.125:.185;if(beatT<0)beatT=0;const i=beat++,b=BASS[s.lv][(i>>2)%8],m=TUNE[s.lv][i%16];if(i%2===0)beep(b,b,.16,'square',.026);if(i%4===2)hiss(.03,7000,.03);if(m&&(i>>5)%2)beep(m,m,.14,'triangle',.034)}
+
+/* screens */
+function hud(){const v=s||{cash:500,suki:4,year:1,salt:3};$('cash').textContent=peso(v.cash);$('suki').textContent=v.suki+'/5';$('salt').textContent=v.salt;$('year').textContent=Math.max(1,v.year)+'/'+R.YEARS}
+function show(h,land){$('sign').classList.toggle('land',!!land);$('sign').innerHTML=h;$('ov').hidden=false;$('ov').scrollTop=0;if(!land)setTimeout(()=>$('sign').querySelector('button')?.focus({preventScroll:true}),350)}
+const star=n=>'<i class="st" aria-label="'+n+' sa 3 bituin">'+'★'.repeat(n)+'<u>'+'★'.repeat(3-n)+'</u></i>';
+function levels(){return'<div class="lv">'+R.LEVELS.map((l,i)=>{const open=i===0||stars[i-1]>0;return`<button data-l="${i}" ${open?'':'disabled'}><b>${i+1}. ${l.name}</b><span>${open?l.sub:'Tapusin muna ang '+R.LEVELS[i-1].name}</span>${open?star(stars[i]):''}</button>`}).join('')+'</div>'}
+function home(){live=false;paused=false;s=null;sceneLv=0;scene();hud();show(LAND,true);paintHome()}
+function paintHome(){$('lvs').innerHTML=levels();$('vib').textContent=vib?'Vibration: bukas':'Vibration: sarado';$('vib').setAttribute('aria-pressed',vib)}
+
+function start(lv){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ s=R.make(Date.now(),W,lv);tx=s.x;pops=[];bits=[];gore=0;fire=false;leap=null;msg=null;queue=[];live=false;paused=false;$('pause').textContent='Hinto';scene();hud();ask()}
+const pc=n=>(n>0?'+':'−')+Math.abs(n).toLocaleString('en-PH',{maximumFractionDigits:1})+'%';
+function ask(){const L=R.LEVELS[s.lv],q=L.steps[s.year],top=s.year?`<p>${s.bossRes==='talo'?'<b>Tinalo mo ang boss!</b> ':''}Tapos na ang taon ${s.year}. Bayad sa puwesto: ${peso(s.rent)}.${s.paid?' Bayad sa 5-6: '+peso(s.paid)+'.':''} Natira: <b>${peso(s.cash)}</b>. Sa susunod na taon, 7.4% ulit ang itataas ng gastos.</p>`:`<p><b>Level ${s.lv+1}: ${L.name}.</b> Tatlong taon, tatlong desisyon. Panatilihing buhay ang ₱500 mo.</p>`;
+ show(`${top}<h2>${q.h}</h2><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button data-c="${i}">${o.b}<span>${o.s}</span></button>`).join('')}</div>`)}
+function answer(k){const r=R.decide(s,k),f=r.fx,c=[];hud();
+ if(r.dCash)c.push([(r.dCash>0?'+':'')+peso(r.dCash)+' puhunan',r.dCash>0]);if(f.cost)c.push([pc((f.cost-1)*100)+' gastos',f.cost<1]);if(f.price)c.push([pc((f.price-1)*100)+' presyo mo',f.price>1]);if(f.suki)c.push([(f.suki>0?'+':'−')+Math.abs(f.suki)+' suki',f.suki>0]);if(f.salt)c.push([(f.salt>0?'+':'−')+Math.abs(f.salt)+' asin',f.salt>0]);if(f.rate)c.push([f.rate<1?'Mas mabilis ang paninda':'Mas mabagal ang paninda',f.rate<1]);if(f.shield)c.push(['May payong',true]);if(f.debt)c.push(['Utang: '+peso(f.debt),false]);if(f.guard!==undefined)c.push(['Wala nang halimaw na '+R.TAGS[f.guard].t,true]);
+ r.v===2?(beep(523,784,.18),beep(784,1047,.25,'triangle',.12,.15)):r.v===0?(beep(300,150,.3,'sawtooth',.06)):beep(500,520,.15);
+ show(`<h2>${['Naku, delikado!','Puwede, pero may kapalit','Magandang diskarte!'][r.v]}</h2><p>${r.t}</p><p class="chips">${c.length?c.map(q=>`<b class="${q[1]?'up':'dn'}">${q[0]}</b>`).join(''):'<b>Walang nagbago</b>'}</p><p class="aral"><b>Aral:</b> ${r.a}</p><button data-go="play">Buksan ang taon ${s.year+1}</button>`)}
+const NOTE={sweldo:'Araw ng sweldo! Mas maraming bibili.',bagyo:'May bagyo! Tinatangay ng hangin ang paninda.',brownout:'Brownout! Sundan ang ilaw ni Aling Baby.',boss:'May paparating na boss. Ihanda ang asin!'};
+function open(){R.begin(s);live=true;tx=s.x;keys={};$('ov').hidden=true;hud();const n=NOTE[R.event(s)];msg=n?{q:n,a:3}:null;queue=[]}
+
+function end(won){live=false;const L=R.LEVELS[s.lv],ix=R.index(s.year),real=Math.round(s.cash/ix),n=!won?0:real>=L.star?3:real>=500?2:1,was=stars[s.lv],got=BADGES.filter(q=>q[1](s)).map(q=>q[0]);
+ if(n>was){stars[s.lv]=n;try{localStorage.setItem('bbm-stars',JSON.stringify(stars))}catch{}}
+ if(won)[523,659,784,1047,1319].forEach((f,i)=>beep(f,f,.25,'triangle',.12,i*.12));
+ const pk=s.picks.map((k,i)=>[L.steps[i].o[k],L.steps[i]]),good=pk.filter(q=>q[0].v===2).length,nx=s.lv+1;
+ show(won?`<h2>${['','Bukas pa rin, pero pagod na','Buhay ang tindahan!','Reyna ng '+L.name+'!'][n]}</h2><p class="bs">${star(n)}</p>
+ <div class="big"><div><b class="n">${peso(s.cash)}</b>laman ng kaha mo</div><div><b class="n">${peso(real)}</b>tunay na halaga sa presyo noong unang taon</div></div>
+ <p>${real>=500?'Lumago talaga ang ₱500 mo.':s.cash>=500?'Dumami ang piso, pero lumiit ang mabibili nito.':'Lumiit ang ₱500 mo.'} Sa 7.4% kada taon, ang ₱100 na pamimili sa unang taon ay ${peso(100*ix)} na sa ikatlo. ${n<3?'Para sa 3 bituin: '+peso(L.star)+' na tunay na halaga.':''}</p>
+ <h3>Mga desisyon mo: ${good}/3 ang maganda</h3><ul>${pk.map(q=>`<li><b>${q[0].b}.</b> ${q[0].a}</li>`).join('')}</ul>
+ <p>Benta: ${s.sold}. Halimaw na naasinan: ${s.kills}. Pinakamahabang sunod-sunod: ${s.top}. <b>Medalya ${got.length}/${BADGES.length}:</b> ${got.length?got.join(', ')+'.':'wala pa.'}${got.length<BADGES.length?' Subukan: '+BADGES.find(q=>!q[1](s))[2]+'.':''}</p>
+ ${nx===3?'<h3>Panlaban sa inflation, pang-araw-araw</h3><ul><li>Ikumpara ang presyo kada kilo, hindi kada balot.</li><li>Maghanap ng mas murang kapalit kapag may biglang nagmahal.</li><li>Iwasan ang 5-6 at ang tubong sobrang ganda.</li><li>Magtabi nang paunti-unti para sa emergency.</li></ul>':''}
+ <div class="row">${nx<3?`<button data-l="${nx}">Level ${nx+1}: ${R.LEVELS[nx].name}</button>`:''}<button data-l="${s.lv}" ${nx<3?'class="alt"':''}>Ulitin</button><button data-go="home" class="alt">Mga level</button></div>
+ <small>Halimbawa lang ang 7.4% kada taon, hindi hula. Laro ito, hindi payong pampinansiyal. Datos: <a href="https://psa.gov.ph/price-indices/cpi-ir">PSA, Nobyembre 2026</a>.</small>`
+ :`<h2>Sarado muna ang tindahan</h2><p>Wala nang ₱${R.MIN} ang puhunan mo sa ika-${s.year} taon. Kulang na pambili ng paninda, pero sapat pa para sa motivational seminar.</p><p>Tip: unahing asinan ang bigas, mais at transportasyon. Sila ang pinakamasakit kumagat.</p>${pk.filter(q=>q[0].v===0).slice(0,1).map(q=>`<p class="aral"><b>Aral:</b> ${q[0].a}</p>`).join('')}<div class="row"><button data-l="${s.lv}">Bangon, Aling Baby!</button><button data-go="home" class="alt">Mga level</button></div>`)}
+
+function tick(n){const dt=Math.min(.033,(n-last)/1000||0);last=n;t+=dt;sq=Math.max(0,sq-dt*4);bump=Math.max(0,bump-dt*5);
+ if(live&&!paused){const v=(keys.r?1:0)-(keys.l?1:0);if(v)tx=s.x+v*60;tx=Math.max(46,Math.min(W-46,tx));R.step(s,tx,dt,fire);fire=false;music(dt);shake=Math.max(0,shake-dt);
+  for(const e of s.ev){const add=(q,c,z=26,u=26)=>pops.push({q,c,z,x:e.x,y:e.y-u,a:1.1});
+   if(e.e==='sale'){add((e.n<0?'':'+')+peso(e.n),e.n<0?'#ff4058':'#7df08a');sq=1;bump=Math.max(bump,.35);burst(e,JUICE[e.i],9);buzz(18);FOOD[e.i]();const f=PENTA[Math.min(9,e.k-1)]||523;e.n<0?beep(260,160,.18,'triangle',.1,.08):beep(f,f*1.01,.16,'triangle',.07,.07);if(Math.random()<.16)add(HOY[Math.floor(Math.random()*6)],'#fff',24,62)}
+   if(e.e==='hit'){add(peso(e.n)+' Aray!','#ff4058',30);shake=.4;bump=1;gore=1;burst(e,'#d5203a',16);buzz([90,40,120]);beep(220,45,.5,'sawtooth');beep(620,240,.3,'square',.05,.05)}
+   if(e.e==='throw'){hiss(.12,6000,.1);buzz(8)}
+   if(e.e==='kill'){add('Supil!','#ffe14a',28);bump=.6;burst(e,'#d5203a',26);burst(e,'#fff',8);buzz(45);beep(160,40,.3,'square',.09);beep(700,1400,.12,'triangle',.1,.05)}
+   if(e.e==='mura'){add('+'+peso(e.n)+' Uy, nagmura!','#7df08a',28);sq=1;buzz([20,30,20]);beep(520,1400,.3)}
+   if(e.e==='block'){add('Ligtas sa payong!','#ffe14a',28);buzz(30);beep(900,500,.2,'square',.05)}
+   if(e.e==='pow'){add(['Payong! Ligtas sa isang kagat','Bayong! Lumalapit ang paninda','Kape! Bumagal ang halimaw'][e.i],'#ffe14a',24);sq=1;buzz([25,25,45]);[523,784,1047].forEach((f,i)=>beep(f,f*1.05,.12,'square',.05,i*.07))}
+   if(e.e==='streak'){add(e.n+' sunod-sunod! '+(e.n>=20?'x1.5 ang kita':'x1.25 ang kita'),'#ffe14a',26);buzz([20,30,20,30,60]);[784,988,1175,1568].forEach((f,i)=>beep(f,f,.12,'square',.05,i*.07))}
+   if(e.e==='muning'){leap={t:0,x:e.x,y:e.y};add('Sugod, Muning!','#ffe14a',26);burst(e,'#d5203a',22);beep(620,980,.14,'sawtooth',.06);beep(980,520,.25,'sawtooth',.06,.14)}
+   if(e.e==='boss'){msg={q:'Nandito na ang '+R.LEVELS[s.lv].boss.join(' ')+'! Batuhin ng asin!',a:2.6};queue=[];shake=.5;bump=1;buzz([200,80,200]);beep(110,40,.9,'sawtooth',.14)}
+   if(e.e==='bosshit'){burst(e,'#fff',10);bump=.6;buzz(35);beep(260,90,.15,'square',.08)}
+   if(e.e==='bosswin'){add('Bagsak ang boss! +'+peso(e.n),'#ffe14a',32);burst(e,'#d5203a',60);burst(e,'#ffd23f',30);shake=.5;bump=1;buzz([60,40,60,40,160]);[523,659,784,1047].forEach((f,i)=>beep(f,f,.22,'square',.06,i*.11))}}
+  if(s.ev.length)hud();
+  if(s.mode!=='play'){hud();live=false;s.mode==='choose'?ask():end(s.mode==='won')}}
+ if(!paused||!live)draw(dt);requestAnimationFrame(tick)}
+
+const setP=v=>{if(!live)return;paused=v;$('pause').textContent=v?'Ituloy':'Hinto';if(v){keys={};draw(0)}};
+$('pause').onclick=()=>{setP(!paused);$('pause').blur()};$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'May tunog':'Walang tunog';$('snd').setAttribute('aria-pressed',sound);$('snd').blur()};
+$('sign').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(b.id==='vib'){vib=!vib;try{localStorage.setItem('bbm-vib',vib?'1':'0')}catch{}paintHome();if(vib)try{navigator.vibrate?.(40)}catch{}}
+ else if(d.l)start(+d.l);else if(d.c)answer(+d.c);else if(d.go==='play')open();else if(d.go==='home')home()};
+const key=(e,v)=>{const a={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'}[e.key];if(a&&live){keys[a]=v;if(!v&&!keys.l&&!keys.r)tx=s.x;e.preventDefault()}if(v&&e.key===' '&&live&&!paused){if(!e.repeat)fire=true;e.preventDefault()}if(v&&!e.repeat&&/^p$/i.test(e.key))setP(!paused)};
+addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));addEventListener('blur',()=>setP(true));document.addEventListener('visibilitychange',()=>document.hidden&&setP(true));
+const move=e=>{const b=cv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*W};cv.onpointermove=move;cv.onpointerdown=e=>{move(e);if(paused)setP(false);else if(live)fire=true};
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);document.fonts?.ready.then(()=>{scene()});
+self.claude?.hot?.snapshot?.(()=>({s:s&&live?s:null}));
+const boot=d=>{if(d?.s&&d.s.picks){s=d.s;W=s.W;tx=s.x;live=true;$('ov').hidden=true;hud();size();setP(true)}};
+self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
+paintHome();size();requestAnimationFrame(tick);
+
+}
+</script>
+</body>
+</html>
